@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Sneaker House Admin</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link 
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&display=swap" 
+    rel="stylesheet"
+  >
+
+  <style>
+    :root {
+      --black: #050505;
+      --dark: #111111;
+      --dark2: #181818;
+      --red: #ff0033;
+      --white: #ffffff;
+      --gray: #bdbdbd;
+      --green: #19c37d;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font-family: inherit;
+    }
+
+    .admin-layout {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      background: #080808;
+      border-right: 1px solid rgba(255,255,255,0.08);
+      padding: 24px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 42px;
+    }
+
+    .logo img {
+      width: 48px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .logo span {
+      font-family: 'Anton', sans-serif;
+      font-size: 24px;
+      font-style: italic;
+      letter-spacing: 1px;
+    }
+
+    .side-link {
+      display: block;
+      padding: 14px 16px;
+      border-radius: 16px;
+      color: var(--gray);
+      font-weight: 900;
+      margin-bottom: 10px;
+      transition: 0.2s ease;
+    }
+
+    .side-link.active,
+    .side-link:hover {
+      background: var(--red);
+      color: var(--white);
+    }
+
+    .main {
+      padding: 30px 5%;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      gap: 18px;
+    }
+
+    .topbar h1 {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(40px, 4.5vw, 64px);
+      font-style: italic;
+      line-height: 0.95;
+    }
+
+    .topbar h1 span {
+      color: var(--red);
+    }
+
+    .home-btn {
+      border: 1px solid rgba(255,255,255,0.18);
+      padding: 10px 15px;
+      border-radius: 999px;
+      color: var(--gray);
+      font-weight: 900;
+      transition: 0.2s ease;
+      background: transparent;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .home-btn:hover {
+      color: var(--red);
+      border-color: var(--red);
+    }
+
+    .card {
+      background: var(--dark);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 24px;
+      padding: 24px;
+      margin-bottom: 28px;
+      box-shadow: 0 20px 70px rgba(255,0,51,0.06);
+    }
+
+    .card-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .card-title h2 {
+      font-size: 26px;
+    }
+
+    .card-title p {
+      color: var(--gray);
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .input-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      color: var(--gray);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: #080808;
+      color: var(--white);
+      outline: none;
+      font-size: 15px;
+    }
+
+    input[type="file"] {
+      padding: 12px;
+      cursor: pointer;
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--red);
+      box-shadow: 0 0 0 4px rgba(255,0,51,0.12);
+    }
+
+    .preview-box {
+      grid-column: 1 / -1;
+      display: none;
+      background: #080808;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 18px;
+      padding: 14px;
+    }
+
+    .preview-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .preview-grid img {
+      width: 115px;
+      height: 115px;
+      object-fit: cover;
+      border-radius: 16px;
+      background: #f4f4f4;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .sizes-box {
+      grid-column: 1 / -1;
+      background: #080808;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 18px;
+    }
+
+    .size-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 46px;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .small-btn {
+      border: none;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.08);
+      color: var(--white);
+      cursor: pointer;
+      font-weight: 900;
+      transition: 0.2s ease;
+    }
+
+    .small-btn:hover {
+      background: var(--red);
+    }
+
+    .add-size-btn,
+    .submit-btn,
+    .refresh-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 13px 20px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .submit-btn,
+    .refresh-btn {
+      background: var(--red);
+      color: var(--white);
+    }
+
+    .add-size-btn {
+      background: rgba(255,255,255,0.08);
+      color: var(--white);
+      margin-top: 8px;
+    }
+
+    .submit-btn:hover,
+    .refresh-btn:hover,
+    .add-size-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(255,0,51,0.25);
+    }
+
+    .form-actions {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .product-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .compact-product-card {
+      background: #080808;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 22px;
+      padding: 16px;
+    }
+
+    .compact-product-row {
+      display: grid;
+      grid-template-columns: 92px 1fr auto;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .compact-product-img {
+      width: 92px;
+      height: 92px;
+      border-radius: 16px;
+      object-fit: cover;
+      background: #f4f4f4;
+    }
+
+    .compact-product-info h3 {
+      font-size: 20px;
+      margin: 4px 0 6px;
+    }
+
+    .brand-pill {
+      display: inline-block;
+      color: var(--red);
+      font-weight: 900;
+      font-size: 13px;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+
+    .compact-price {
+      color: var(--red);
+      font-size: 20px;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .compact-stock {
+      color: var(--gray);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .compact-stock strong {
+      color: var(--white);
+    }
+
+    .compact-sizes {
+      color: var(--gray);
+      font-size: 13px;
+      margin-top: 5px;
+      line-height: 1.4;
+    }
+
+    .compact-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .danger-btn,
+    .edit-btn,
+    .image-btn {
+      border: none;
+      padding: 10px 14px;
+      border-radius: 999px;
+      color: white;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .danger-btn {
+      background: #c9182b;
+    }
+
+    .edit-btn,
+    .image-btn {
+      background: rgba(255,255,255,0.1);
+    }
+
+    .edit-btn:hover,
+    .image-btn:hover {
+      background: var(--red);
+    }
+
+    .expanded-manage-panel {
+      margin-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 18px;
+    }
+
+    .expanded-top-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .description {
+      color: var(--gray);
+      margin-top: 8px;
+      margin-bottom: 14px;
+      line-height: 1.5;
+      font-size: 14px;
+      max-width: 900px;
+    }
+
+    .image-order-box {
+      margin-top: 18px;
+      margin-bottom: 18px;
+      background: #050505;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 18px;
+      padding: 14px;
+    }
+
+    .image-order-title {
+      color: var(--gray);
+      font-size: 13px;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .image-order-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .compact-image-grid {
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 6px;
+    }
+
+    .image-order-item {
+      display: grid;
+      grid-template-columns: 70px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 10px;
+    }
+
+    .image-order-item.cover-image {
+      border-color: var(--red);
+      background: rgba(255,0,51,0.07);
+    }
+
+    .image-order-item img {
+      width: 70px;
+      height: 70px;
+      object-fit: cover;
+      border-radius: 12px;
+      background: #f4f4f4;
+    }
+
+    .image-order-info {
+      display: grid;
+      gap: 4px;
+    }
+
+    .image-order-info strong {
+      color: var(--white);
+    }
+
+    .image-order-info span {
+      color: var(--gray);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .image-order-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .image-order-actions button {
+      width: 38px;
+      height: 38px;
+      border: none;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.10);
+      color: var(--white);
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .image-order-actions button:hover:not(:disabled) {
+      background: var(--red);
+    }
+
+    .image-order-actions button:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .manage-subtitle {
+      margin-bottom: 10px;
+      font-size: 16px;
+    }
+
+    .size-manage {
+      margin-top: 16px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .size-item {
+      display: grid;
+      grid-template-columns: 1fr 100px auto auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .size-item input,
+    .size-item select {
+      padding: 11px 12px;
+      border-radius: 14px;
+    }
+
+    .save-size-btn,
+    .delete-size-btn,
+    .add-one-size-btn {
+      border: none;
+      border-radius: 14px;
+      padding: 11px 13px;
+      color: white;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .save-size-btn {
+      background: var(--green);
+    }
+
+    .delete-size-btn {
+      background: #c9182b;
+    }
+
+    .add-one-size-btn {
+      background: var(--red);
+    }
+
+    .add-size-inline {
+      display: grid;
+      grid-template-columns: 1fr 100px auto;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .status {
+      color: var(--gray);
+      font-weight: 700;
+      margin-top: 12px;
+    }
+
+    .hidden-file {
+      display: none;
+    }
+
+    @media (max-width: 1000px) {
+      .admin-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: relative;
+        height: auto;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .compact-product-row {
+        grid-template-columns: 72px 1fr;
+      }
+
+      .compact-product-img {
+        width: 72px;
+        height: 72px;
+      }
+
+      .compact-actions {
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .main {
+        padding: 24px 5%;
+      }
+
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .card-title {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .size-item,
+      .add-size-inline,
+      .size-row {
+        grid-template-columns: 1fr;
+      }
+
+      .image-order-item {
+        grid-template-columns: 60px 1fr;
+      }
+
+      .image-order-actions {
+        grid-column: 1 / -1;
+      }
+    }
+  </style>
+
+  <link rel="stylesheet" href="responsive.css">
+</head>
+
+<body>
+
+  <div class="admin-layout">
+    <aside class="sidebar">
+      <a href="index.html" class="logo">
+        <img src="images/logo.jpg" alt="Sneaker House Logo">
+        <span>SNEAKER HOUSE</span>
+      </a>
+
+      <a href="#addProduct" class="side-link active">Add Product</a>
+      <a href="#productList" class="side-link">Manage Stock</a>
+      <a href="index.html" class="side-link">View Website</a>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <h1>ADMIN <span>DASHBOARD</span></h1>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a href="index.html" class="home-btn">View Website</a>
+          <button onclick="logoutAdmin()" class="home-btn">Logout</button>
+        </div>
+      </div>
+
+      <section class="card" id="addProduct">
+        <div class="card-title">
+          <div>
+            <h2>Add New Sneaker</h2>
+            <p>Add product information, multiple images, price in BDT, and available sizes.</p>
+          </div>
+        </div>
+
+        <form class="form-grid" id="addProductForm" onsubmit="addProduct(event)">
+          <div class="input-group">
+            <label>Product Name</label>
+            <input type="text" id="name" placeholder="Nike Dunk Low Panda" required>
+          </div>
+
+          <div class="input-group">
+            <label>Brand</label>
+            <input list="brandList" id="brand" placeholder="Select or type brand" required>
+            <datalist id="brandList">
+              <option value="Nike">
+              <option value="Adidas">
+              <option value="ASICS">
+              <option value="New Balance">
+              <option value="Onitsuka Tiger">
+              <option value="Puma">
+            </datalist>
+          </div>
+
+          <div class="input-group">
+            <label>Price BDT</label>
+            <input type="number" id="price" placeholder="12500" required>
+          </div>
+
+          <div class="input-group">
+            <label>Product Images</label>
+            <input type="file" id="product_images" accept="image/*" multiple onchange="previewNewImages(event)">
+          </div>
+
+          <div class="preview-box" id="previewBox">
+            <div class="preview-grid" id="previewGrid"></div>
+          </div>
+
+          <div class="input-group full">
+            <label>Description</label>
+            <textarea id="description" placeholder="Original sneaker. Ready stock."></textarea>
+          </div>
+
+          <div class="sizes-box">
+            <label>Sizes and Quantity</label>
+
+            <div id="sizeRows">
+              <div class="size-row">
+                <select class="new-size">
+                  <option value="">Select Size</option>
+                </select>
+
+                <select class="new-quantity">
+                  <option value="">Quantity</option>
+                </select>
+
+                <button type="button" class="small-btn" onclick="removeNewSizeRow(this)">×</button>
+              </div>
+            </div>
+
+            <button type="button" class="add-size-btn" onclick="addNewSizeRow()">+ Add Another Size</button>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="submit-btn">Add Product</button>
+          </div>
+        </form>
+
+        <p class="status" id="addStatus"></p>
+      </section>
+
+      <section class="card" id="productList">
+        <div class="card-title">
+          <div>
+            <h2>Manage Products</h2>
+            <p>Search products quickly. Click Manage only when you want to edit that product.</p>
+          </div>
+
+          <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+            <input
+              type="text"
+              id="adminSearchInput"
+              placeholder="Search shoes by name or brand..."
+              oninput="renderAdminProducts()"
+              style="max-width:320px;"
+            >
+
+            <button class="refresh-btn" onclick="loadProducts()">Refresh</button>
+          </div>
+        </div>
+
+        <div class="product-list" id="productsContainer">
+          <p class="status">Checking admin access...</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const AUTH_TOKEN = localStorage.getItem("sneakerHouseToken");
+    const SAVED_USER = JSON.parse(localStorage.getItem("sneakerHouseUser") || "null");
+
+    const productsContainer = document.getElementById("productsContainer");
+    const addStatus = document.getElementById("addStatus");
+
+    const SIZE_OPTIONS = [
+      "UK 4", "UK 4.5", "UK 5", "UK 5.5", "UK 6", "UK 6.5",
+      "UK 7", "UK 7.5", "UK 8", "UK 8.5", "UK 9", "UK 9.5",
+      "UK 10", "UK 10.5", "UK 11", "UK 11.5", "UK 12", "UK 12.5", "UK 13"
+    ];
+
+    const QUANTITY_OPTIONS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+
+    let allProducts = [];
+    let expandedProductId = null;
+
+    function logoutAdmin() {
+      localStorage.removeItem("sneakerHouseToken");
+      localStorage.removeItem("sneakerHouseUser");
+      alert("Logged out successfully.");
+      window.location.href = "login.html";
+    }
+
+    function authHeaders(extraHeaders = {}) {
+      return {
+        ...extraHeaders,
+        Authorization: `Bearer ${AUTH_TOKEN}`
+      };
+    }
+
+    async function checkAdminAccess() {
+      try {
+        if (!AUTH_TOKEN || !SAVED_USER || SAVED_USER.role !== "admin") {
+          alert("Please login as admin first.");
+          window.location.href = "login.html";
+          return false;
+        }
+
+        const response = await fetch("/api/auth/me", {
+          method: "GET",
+          cache: "no-store",
+          headers: authHeaders()
+        });
+
+        const result = await readJsonSafe(response);
+
+        if (!response.ok || !result.user || result.user.role !== "admin") {
+          localStorage.removeItem("sneakerHouseToken");
+          localStorage.removeItem("sneakerHouseUser");
+          alert("Admin access required.");
+          window.location.href = "login.html";
+          return false;
+        }
+
+        return true;
+      } catch (error) {
+        console.error(error);
+        localStorage.removeItem("sneakerHouseToken");
+        localStorage.removeItem("sneakerHouseUser");
+        alert("Session expired. Please login again.");
+        window.location.href = "login.html";
+        return false;
+      }
+    }
+
+    function getUkSizeNumber(sizeText) {
+      const match = String(sizeText || "").match(/[\d.]+/);
+      return match ? Number(match[0]) : 999;
+    }
+
+    function sortSizesAscending(sizes) {
+      return sizes.slice().sort((a, b) => {
+        return getUkSizeNumber(a.size) - getUkSizeNumber(b.size);
+      });
+    }
+
+    function sortImages(productImages) {
+      return productImages
+        .slice()
+        .sort((a, b) => {
+          const orderA = Number(a.sort_order || 999);
+          const orderB = Number(b.sort_order || 999);
+
+          if (orderA !== orderB) return orderA - orderB;
+
+          if (a.is_main && !b.is_main) return -1;
+          if (!a.is_main && b.is_main) return 1;
+
+          return new Date(a.created_at || 0) - new Date(b.created_at || 0);
+        });
+    }
+
+    function sizeOptionsHtml(selectedValue = "") {
+      return `
+        <option value="">Select Size</option>
+        ${SIZE_OPTIONS.map(size => `
+          <option value="${escapeHtml(size)}" ${size === selectedValue ? "selected" : ""}>
+            ${escapeHtml(size)}
+          </option>
+        `).join("")}
+      `;
+    }
+
+    function quantityOptionsHtml(selectedValue = "") {
+      return `
+        <option value="">Quantity</option>
+        ${QUANTITY_OPTIONS.map(qty => `
+          <option value="${qty}" ${Number(selectedValue) === qty ? "selected" : ""}>
+            ${qty}
+          </option>
+        `).join("")}
+      `;
+    }
+
+    function initializeDefaultDropdowns() {
+      document.querySelectorAll(".new-size").forEach(select => {
+        select.innerHTML = sizeOptionsHtml(select.value);
+      });
+
+      document.querySelectorAll(".new-quantity").forEach(select => {
+        select.innerHTML = quantityOptionsHtml(select.value);
+      });
+    }
+
+    async function readJsonSafe(response) {
+      const text = await response.text();
+
+      if (!text) {
+        if (response.status === 204 || response.status === 304) {
+          return [];
+        }
+
+        throw new Error(
+          `Server returned empty response. Status: ${response.status}. Check VS Code terminal for backend error.`
+        );
+      }
+
+      try {
+        return JSON.parse(text);
+      } catch (error) {
+        console.error("Server response was not JSON:", text);
+        throw new Error("Server did not return valid JSON. Check backend route/server.js.");
+      }
+    }
+
+    async function loadProducts() {
+      productsContainer.innerHTML = `<p class="status">Loading products...</p>`;
+
+      try {
+        const response = await fetch("/api/products", {
+          cache: "no-store"
+        });
+
+        const result = await readJsonSafe(response);
+
+        if (!response.ok) {
+          throw new Error(result.details || result.error || "Failed to load products");
+        }
+
+        allProducts = Array.isArray(result) ? result : [];
+        renderAdminProducts();
+
+      } catch (error) {
+        console.error(error);
+        productsContainer.innerHTML = `<p class="status">Failed to load products: ${escapeHtml(error.message)}</p>`;
+      }
+    }
+
+    function toggleProductManage(productId) {
+      if (Number(expandedProductId) === Number(productId)) {
+        expandedProductId = null;
+      } else {
+        expandedProductId = productId;
+      }
+
+      renderAdminProducts();
+    }
+
+    function renderAdminProducts() {
+      const searchInput = document.getElementById("adminSearchInput");
+      const searchText = searchInput ? searchInput.value.trim().toLowerCase() : "";
+
+      let productsToShow = allProducts;
+
+      if (searchText) {
+        productsToShow = allProducts.filter(product => {
+          const name = String(product.name || "").toLowerCase();
+          const brand = String(product.brand || "").toLowerCase();
+
+          return name.includes(searchText) || brand.includes(searchText);
+        });
+      }
+
+      if (productsToShow.length === 0) {
+        productsContainer.innerHTML = `<p class="status">No matching products found.</p>`;
+        return;
+      }
+
+      productsContainer.innerHTML = productsToShow.map(product => {
+        const productId = Number(product.id);
+
+        const sizes = Array.isArray(product.product_sizes)
+          ? sortSizesAscending(product.product_sizes)
+          : [];
+
+        const imageObjects = Array.isArray(product.product_images) && product.product_images.length > 0
+          ? sortImages(product.product_images)
+          : [];
+
+        const imageList = imageObjects.length > 0
+          ? imageObjects.map(img => img.image_url)
+          : [product.image_url].filter(Boolean);
+
+        const mainImage = imageList[0] || "https://via.placeholder.com/500x500?text=Sneaker+House";
+
+        const totalStock = sizes.reduce((sum, item) => {
+          return sum + Number(item.quantity || 0);
+        }, 0);
+
+        const stockText = totalStock > 0 ? `${totalStock} pairs` : "Sold out";
+
+        const sizeSummary = sizes.length
+          ? sizes.map(size => `${escapeHtml(size.size)}: ${Number(size.quantity || 0)}`).join(" • ")
+          : "No size added";
+
+        const isExpanded = Number(expandedProductId) === productId;
+
+        return `
+          <div class="compact-product-card">
+            <div class="compact-product-row">
+              <img 
+                class="compact-product-img" 
+                src="${escapeHtml(mainImage)}" 
+                alt="${escapeHtml(product.name)}"
+              >
+
+              <div class="compact-product-info">
+                <span class="brand-pill">${escapeHtml(product.brand)}</span>
+                <h3>${escapeHtml(product.name)}</h3>
+                <p class="compact-price">৳ ${Number(product.price).toLocaleString("en-BD")}</p>
+                <p class="compact-stock">Stock: <strong>${escapeHtml(stockText)}</strong></p>
+                <p class="compact-sizes">${sizeSummary}</p>
+              </div>
+
+              <div class="compact-actions">
+                <button class="edit-btn" onclick="toggleProductManage(${productId})">
+                  ${isExpanded ? "Close" : "Manage"}
+                </button>
+
+                <button class="image-btn" onclick="document.getElementById('edit-images-${productId}').click()">
+                  Images
+                </button>
+
+                <button class="danger-btn" onclick="deleteProduct(${productId})">
+                  Delete
+                </button>
+
+                <input 
+                  type="file" 
+                  class="hidden-file" 
+                  id="edit-images-${productId}" 
+                  accept="image/*"
+                  multiple
+                  onchange="updateProductImages(event, ${productId})"
+                >
+              </div>
+            </div>
+
+            ${isExpanded ? renderProductManagePanel(product, sizes, imageObjects) : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderProductManagePanel(product, sizes, imageObjects) {
+      const productId = Number(product.id);
+
+      const imageManagerHtml = imageObjects.length > 0
+        ? `
+          <div class="image-order-box">
+            <p class="image-order-title">Image order — Image 1 is the cover image</p>
+
+            <div class="image-order-list compact-image-grid">
+              ${imageObjects.map((img, index) => `
+                <div class="image-order-item ${index === 0 ? "cover-image" : ""}">
+                  <img src="${escapeHtml(img.image_url)}" alt="Product image">
+
+                  <div class="image-order-info">
+                    <strong>${index === 0 ? "Cover Image" : `Image ${index + 1}`}</strong>
+                    <span>${index === 0 ? "Shows first on website" : "Gallery image"}</span>
+                  </div>
+
+                  <div class="image-order-actions">
+                    <button onclick="moveImage(${productId}, ${index}, -1)" ${index === 0 ? "disabled" : ""}>↑</button>
+                    <button onclick="moveImage(${productId}, ${index}, 1)" ${index === imageObjects.length - 1 ? "disabled" : ""}>↓</button>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `
+        : `<p class="status">No image records found.</p>`;
+
+      const sizeHtml = sizes.map(size => `
+        <div class="size-item">
+          <select id="size-name-${size.id}">
+            ${sizeOptionsHtml(size.size)}
+          </select>
+
+          <select id="size-qty-${size.id}">
+            ${quantityOptionsHtml(size.quantity)}
+          </select>
+
+          <button class="save-size-btn" onclick="updateSize(${size.id})">Save</button>
+          <button class="delete-size-btn" onclick="deleteSize(${size.id})">Delete</button>
+        </div>
+      `).join("");
+
+      return `
+        <div class="expanded-manage-panel">
+          <div class="expanded-top-actions">
+            <button class="edit-btn" onclick="editProduct(${productId})">Edit Product Info</button>
+            <button class="image-btn" onclick="document.getElementById('edit-images-${productId}').click()">Replace Images</button>
+          </div>
+
+          <p class="description">${escapeHtml(product.description || "")}</p>
+
+          ${imageManagerHtml}
+
+          <div class="size-manage">
+            <h4 class="manage-subtitle">Manage Sizes</h4>
+            ${sizeHtml || `<p class="status">No sizes added yet.</p>`}
+          </div>
+
+          <div class="add-size-inline">
+            <select id="add-size-${productId}">
+              ${sizeOptionsHtml()}
+            </select>
+
+            <select id="add-qty-${productId}">
+              ${quantityOptionsHtml()}
+            </select>
+
+            <button class="add-one-size-btn" onclick="addSizeToProduct(${productId})">Add Size</button>
+          </div>
+        </div>
+      `;
+    }
+
+    async function moveImage(productId, currentIndex, direction) {
+      const product = allProducts.find(item => Number(item.id) === Number(productId));
+
+      if (!product || !Array.isArray(product.product_images)) {
+        alert("Product images not found.");
+        return;
+      }
+
+      const images = sortImages(product.product_images);
+      const newIndex = currentIndex + direction;
+
+      if (newIndex < 0 || newIndex >= images.length) {
+        return;
+      }
+
+      const temp = images[currentIndex];
+      images[currentIndex] = images[newIndex];
+      images[newIndex] = temp;
+
+      const imageIds = images.map(img => img.id);
+
+      try {
+        const response = await fetch(`/api/admin/products/${productId}/images/order`, {
+          method: "PUT",
+          cache: "no-store",
+          headers: authHeaders({
+            "Content-Type": "application/json"
+          }),
+          body: JSON.stringify({
+            image_ids: imageIds
+          })
+        });
+
+        const result = await readJsonSafe(response);
+
+        if (!response.ok) {
+          throw new Error(result.details || result.error || "Failed to update image order");
+        }
+
+        await loadProducts();
+
+      } catch (error) {
+        alert(error.message);
+      }
+    }
+
+    function previewNewImages(event) {
+      const files = Array.from(event.target.files || []);
+      const previewBox = document.getElementById("previewBox");
+      const previewGrid = document.getElementById("previewGrid");
+
+      previewGrid.innerHTML = "";
+
+      if (files.length === 0) {
+        previewBox.style.display = "none";
+        return;
+      }
+
+      files.forEach(file => {
+        const img = document.createElement("img");
+        img.src = URL.createObjectURL(file);
+        img.alt = file.name;
+        previewGrid.appendChild(img);
+      });
+
+      previewBox.style.display = "block";
+    }
+
+    function addNewSizeRow() {
+      const sizeRows = document.getElementById("sizeRows");
+
+      const row = document.createElement("div");
+      row.className = "size-row";
+      row.innerHTML = `
+        <select class="new-size">
+          ${sizeOptionsHtml()}
+        </select>
+
+        <select class="new-quantity">
+          ${quantityOptionsHtml()}
+        </select>
+
+        <button type="button" class="small-btn" onclick="removeNewSizeRow(this)">×</button>
+      `;
+
+      sizeRows.appendChild(row);
+    }
+
+    function removeNewSizeRow(button) {
+      const rows = document.querySelectorAll(".size-row");
+
+      if (rows.length <= 1) {
+        const row = button.parentElement;
+        row.querySelector(".new-size").value = "";
+        row.querySelector(".new-quantity").value = "";
+        return;
+      }
+
+      button.parentElement.remove();
+    }
+
+    async function addProduct(event) {
+      event.preventDefault();
+
+      addStatus.textContent = "Preparing product...";
+
+      try {
+        const sizeInputs = document.querySelectorAll(".new-size");
+        const quantityInputs = document.querySelectorAll(".new-quantity");
+
+        const sizes = [];
+
+        sizeInputs.forEach((input, index) => {
+          const size = input.value.trim();
+          const quantity = quantityInputs[index].value;
+
+          if (size) {
+            sizes.push({
+              size,
+              quantity: Number(quantity) || 0
+            });
+          }
+        });
+
+        let imageUrls = [];
+        const imageFiles = Array.from(document.getElementById("product_images").files || []);
+
+        if (imageFiles.length > 0) {
+          addStatus.textContent = "Compressing images...";
+
+          const compressedImages = [];
+
+          for (const imageFile of imageFiles) {
+            const compressedImage = await compressImage(imageFile);
+            compressedImages.push(compressedImage);
+          }
+
+          addStatus.textContent = "Uploading images...";
+          imageUrls = await uploadImages(compressedImages);
+        }
+
+        const product = {
+          name: document.getElementById("name").value.trim(),
+          brand: document.getElementById("brand").value.trim(),
+          price: Number(document.getElementById("price").value),
+          image_url: imageUrls[0] || "",
+          image_urls: imageUrls,
+          description: document.getElementById("description").value.trim(),
+          sizes
+        };
+
+        addStatus.textContent = "Adding product...";
+
+        const response = await fetch("/api/admin/products", {
+          method: "POST",
+          cache: "no-store",
+          headers: authHeaders({
+            "Content-Type": "application/json"
+          }),
+          body: JSON.stringify(product)
+        });
+
+        const result = await readJsonSafe(response);
+
+        if (!response.ok) {
+          throw new Error(result.details || result.error || "Failed to add product");
+        }
+
+        addStatus.textContent = "Product added successfully.";
+
+        event.target.reset();
+
+        document.getElementById("previewBox").style.display = "none";
+        document.getElementById("previewGrid").innerHTML = "";
+
+        document.getElementById("sizeRows").innerHTML = `
+          <div class="size-row">
+            <select class="new-size">
+              ${sizeOptionsHtml()}
+            </select>
+
+            <select class="new-quantity">
+              ${quantityOptionsHtml()}
+            </select>
+
+            <button type="button" class="small-btn" onclick="removeNewSizeRow(this)">×</button>
+          </div>
+        `;
+
+        expandedProductId = null;
+        await loadProducts();
+
+      } catch (error) {
+        console.error(error);
+        addStatus.textContent = error.message;
+      }
+    }
+
+    async function uploadImages(files) {
+      const imageFormData = new FormData();
+
+      files.forEach(file => {
+        imageFormData.append("images", file);
+      });
+
+      const uploadResponse = await fetch("/api/admin/upload-images", {
+        method: "POST",
+        cache: "no-store",
+        headers: authHeaders(),
+        body: imageFormData
+      });
+
+      const uploadResult = await readJsonSafe(uploadResponse);
+
+      if (!uploadResponse.ok) {
+        throw new Error(uploadResult.details || uploadResult.error || "Failed to upload images");
+      }
+
+      if (!Array.isArray(uploadResult.image_urls)) {
+        throw new Error("Image upload succeeded but no image URLs were returned.");
+      }
+
+      return uploadResult.image_urls;
+    }
+
+    function compressImage(file, maxWidth = 1200, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+
+        reader.onload = function(event) {
+          const img = new Image();
+
+          img.onload = function() {
+            const canvas = document.createElement("canvas");
+
+            let width = img.width;
+            let height = img.height;
+
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
+            }
+
+            canvas.width = width;
+            canvas.height = height;
+
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+
+            canvas.toBlob(
+              (blob) => {
+                if (!blob) {
+                  reject(new Error("Image compression failed"));
+                  return;
+                }
+
+                const compressedFile = new File(
+                  [blob],
+                  file.name.replace(/\.[^/.]+$/, "") + ".jpg",
+                  {
+                    type: "image/jpeg",
+                    lastModified: Date.now()
+                  }
+                );
+
+                resolve(compressedFile);
+              },
+              "image/jpeg",
+              quality
+            );
+          };
+
+          img.onerror = function() {
+            reject(new Error("Invalid image file"));
+          };
+
+          img.src = event.target.result;
+        };
+
+        reader.onerror = function() {
+          reject(new Error("Failed to read image"));
+        };
+
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function deleteProduct(id) {
+      const confirmDelete = confirm("Delete this product? This will also delete all sizes and image records.");
+
+      if (!confirmDelete) return;
+
+      try {
+        const response = await fetch(`/api/admin/products/${id}`, {
+          method: "DELETE",
+          cache: "no-store",
+          headers: authHeaders()
+        });
+
+        const result = await readJsonSafe(response);
+
+        if (!response.ok) {
+          throw new Error(result.details || result.error || "Failed to delete product");
+        }
+
+        expandedProductId = null;
+        await loadProducts();
+
+      } catch (error) {
+        alert(error.message);
+      }
+    }
+
+    async function editProduct(id) {
+      const product = allProducts.find(item => Number(item.id) === Number(id));
+
+      if (!product) {
+        alert("Product not found.");
+        return;
+      }
+
+      const name = prompt("Product name:", product.name);
+      if (name === null) return;
+
+      const brand = prompt("Brand:", product.brand);
+      if (brand === null) return;
+
+      const price = prompt("Price BDT:", product.price);
+      if (price === null) return;
+
+      const description = prompt("Description:", product.description || "");
+      if (description === null) return;
+
+      try {
+        const response = await fetch(`/api/admin/products/${id}`, {
+          method: "PUT",
+          cache: "no-store",
+          headers: authHeaders({
+            "Content-Type": "application/json"
+          }),
+          body: JSON.stringify({
+            name: name.trim(),
+            brand: brand.trim(),
+            price: Number(price),
+            image_url: product.image_url || "",
+            description: description.trim()
+          })
+        });
+
+        const result = await readJsonSafe(response);
+
+        if (!response.ok) {
+          throw new Error(result.details || result.error || "Failed to update product");
+        }
+
+        await loadProducts();
+
+      } catch (error) {
+        alert(error.message);
+      }
+    }
+
+    async function updateProductImages(event, id) {
+      const files = Array.from(event.target.files || []);
+
+      if (files.length === 0) return;
+
+      try {
+        alert("Uploading new images. Please wait.");
+
+        const compressedImages = [];
+
+        for (const file of files) {
+          const compressedImage = await compressImage(file);
+          compressedImages.push(compressedImage);
+        }
+
+        const imageUrls = await uploadImages(compressedImages);
+
+        const response = await fetch(`/api/admin/products/${id}/images`, {
+          method: "PUT",
+          cache: "no-store",
+          headers: authHeaders({
+            "Content-Type": "application/json"
+          }),
+          body: JSON.stringify({
+            image_urls: imageUrls
+          })
+        });
+
+        const result = await readJsonSafe(response);
+
+        if (!response.ok) {
+          throw new Error(result.details || result.error || "Failed to update images");
+        }
+
+        alert("Images updated successfully.");
+        expandedProductId = id;
+        await loadProducts();
+
+      } catch (error) {
+        alert(error.message);
+      } finally {
+        event.target.value = "";
+      }
+    }
+
+    async function updateSize(sizeId) {
+      const size = document.getElementById(`size-name-${sizeId}`).value.trim();
+      const quantity = document.getElementById(`size-qty-${sizeId}`).value;
+
+      if (!size) {
+        alert("Size cannot be empty.");
+        return;
+      }
+
+      try {
+        const response = await fetch(`/api/admin/sizes/${sizeId}`, {
+          method: "PUT",
+          cache: "no-store",
+          headers: authHeaders({
+            "Content-Type": "application/json"
+          }),
+          body: JSON.stringify({
+            size,
+            quantity: Number(quantity) || 0
+          })
+        });
+
+        const result = await readJsonSafe(response);
+
+        if (!response.ok) {
+          throw new Error(result.details || result.error || "Failed to update size");
+        }
+
+        alert("Size updated.");
+        await loadProducts();
+
+      } catch (error) {
+        alert(error.message);
+      }
+    }
+
+    async function deleteSize(sizeId) {
+      const confirmDelete = confirm("Delete this size?");
+
+      if (!confirmDelete) return;
+
+      try {
+        const response = await fetch(`/api/admin/sizes/${sizeId}`, {
+          method: "DELETE",
+          cache: "no-store",
+          headers: authHeaders()
+        });
+
+        const result = await readJsonSafe(response);
+
+        if (!response.ok) {
+          throw new Error(result.details || result.error || "Failed to delete size");
+        }
+
+        await loadProducts();
+
+      } catch (error) {
+        alert(error.message);
+      }
+    }
+
+    async function addSizeToProduct(productId) {
+      const size = document.getElementById(`add-size-${productId}`).value.trim();
+      const quantity = document.getElementById(`add-qty-${productId}`).value;
+
+      if (!size) {
+        alert("Please select size.");
+        return;
+      }
+
+      try {
+        const response = await fetch(`/api/admin/products/${productId}/sizes`, {
+          method: "POST",
+          cache: "no-store",
+          headers: authHeaders({
+            "Content-Type": "application/json"
+          }),
+          body: JSON.stringify({
+            size,
+            quantity: Number(quantity) || 0
+          })
+        });
+
+        const result = await readJsonSafe(response);
+
+        if (!response.ok) {
+          throw new Error(result.details || result.error || "Failed to add size");
+        }
+
+        document.getElementById(`add-size-${productId}`).value = "";
+        document.getElementById(`add-qty-${productId}`).value = "";
+
+        expandedProductId = productId;
+        await loadProducts();
+
+      } catch (error) {
+        alert(error.message);
+      }
+    }
+
+    function escapeHtml(text) {
+      return String(text || "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    initializeDefaultDropdowns();
+
+    checkAdminAccess().then((allowed) => {
+      if (allowed) {
+        loadProducts();
+      }
+    });
+  </script>
+
+</body>
+</html>

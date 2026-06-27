@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Product Details | Sneaker House</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link 
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&display=swap" 
+    rel="stylesheet"
+  >
+
+  <style>
+    :root {
+      --black: #050505;
+      --dark: #111111;
+      --dark2: #181818;
+      --red: #ff0033;
+      --white: #ffffff;
+      --gray: #bdbdbd;
+      --light: #f4f4f4;
+      --border: rgba(255,255,255,0.10);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    select {
+      font-family: inherit;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding: 18px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo img {
+      width: 54px;
+      height: 54px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .logo span {
+      font-family: 'Anton', sans-serif;
+      font-size: 28px;
+      font-style: italic;
+      letter-spacing: 1px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-btn {
+      border: 1px solid rgba(255,255,255,0.18);
+      color: var(--white);
+      padding: 11px 16px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 14px;
+      background: transparent;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      color: var(--red);
+      border-color: var(--red);
+    }
+
+    .nav-btn.red {
+      background: var(--red);
+      border-color: var(--red);
+      color: var(--white);
+    }
+
+    .user-pill {
+      color: var(--gray);
+      font-weight: 800;
+      font-size: 14px;
+      padding: 11px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .page {
+      padding: 38px 5% 70px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      margin-bottom: 28px;
+      color: var(--gray);
+      font-weight: 900;
+      transition: 0.2s ease;
+    }
+
+    .back-link:hover {
+      color: var(--red);
+    }
+
+    .details-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 46px;
+      align-items: start;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 16px;
+      position: sticky;
+      top: 105px;
+    }
+
+    .thumb-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: calc(100vh - 140px);
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .thumb {
+      width: 92px;
+      height: 92px;
+      border-radius: 16px;
+      object-fit: cover;
+      background: var(--light);
+      border: 2px solid transparent;
+      cursor: pointer;
+      opacity: 0.7;
+      transition: 0.2s ease;
+    }
+
+    .thumb:hover,
+    .thumb.active {
+      opacity: 1;
+      border-color: var(--red);
+    }
+
+    .main-image-box {
+      min-height: 650px;
+      background: linear-gradient(145deg, #f6f6f6, #eaeaea);
+      border-radius: 28px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .main-image-box::after {
+      content: "SNEAKER HOUSE";
+      position: absolute;
+      bottom: 20px;
+      left: 24px;
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(48px, 7vw, 120px);
+      color: rgba(0,0,0,0.035);
+      font-style: italic;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .main-image-box img {
+      width: 100%;
+      height: 100%;
+      min-height: 650px;
+      object-fit: cover;
+      position: relative;
+      z-index: 2;
+    }
+
+    .image-badge {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      z-index: 3;
+      background: rgba(5,5,5,0.88);
+      color: var(--white);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 13px;
+    }
+
+    .info-panel {
+      background: var(--dark);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 30px;
+      padding: 32px;
+      position: sticky;
+      top: 105px;
+      box-shadow: 0 30px 90px rgba(255,0,51,0.08);
+    }
+
+    .brand {
+      color: var(--red);
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .product-title {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(46px, 5vw, 74px);
+      line-height: 0.92;
+      font-style: italic;
+      margin-bottom: 16px;
+    }
+
+    .price {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--white);
+      margin-bottom: 24px;
+    }
+
+    .description {
+      color: var(--gray);
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+
+    .section-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 12px;
+    }
+
+    .section-label h3 {
+      font-size: 16px;
+      font-weight: 900;
+    }
+
+    .section-label span {
+      color: var(--gray);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .size-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .size-btn {
+      border: 1px solid rgba(255,255,255,0.16);
+      background: #080808;
+      color: var(--white);
+      padding: 15px 10px;
+      border-radius: 14px;
+      cursor: pointer;
+      font-weight: 900;
+      transition: 0.2s ease;
+    }
+
+    .size-btn:hover,
+    .size-btn.active {
+      border-color: var(--red);
+      background: rgba(255,0,51,0.14);
+      color: var(--white);
+    }
+
+    .size-btn.disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      text-decoration: line-through;
+    }
+
+    .order-btn {
+      width: 100%;
+      border: none;
+      background: var(--red);
+      color: var(--white);
+      padding: 17px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.2s ease;
+      margin-bottom: 12px;
+    }
+
+    .order-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(255,0,51,0.35);
+    }
+
+    .secondary-btn {
+      width: 100%;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: transparent;
+      color: var(--white);
+      padding: 17px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .secondary-btn:hover {
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    .meta-box {
+      margin-top: 24px;
+      background: #080808;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px;
+      padding: 18px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      color: var(--gray);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .meta-row strong {
+      color: var(--white);
+    }
+
+    .empty {
+      background: var(--dark);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 30px;
+      border-radius: 24px;
+      color: var(--gray);
+      font-weight: 800;
+      text-align: center;
+    }
+
+    @media (max-width: 1100px) {
+      .details-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery,
+      .info-panel {
+        position: static;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-actions {
+        justify-content: flex-start;
+      }
+
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .thumb-list {
+        flex-direction: row;
+        max-height: none;
+        overflow-x: auto;
+        order: 2;
+      }
+
+      .main-image-box {
+        min-height: 420px;
+      }
+
+      .main-image-box img {
+        min-height: 420px;
+      }
+
+      .thumb {
+        width: 76px;
+        height: 76px;
+        flex: 0 0 auto;
+      }
+
+      .info-panel {
+        padding: 24px;
+      }
+
+      .size-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="responsive.css">
+</head>
+
+<body>
+
+  <nav class="navbar">
+    <a href="index.html" class="logo">
+      <img src="images/logo.jpg" alt="Sneaker House Logo">
+      <span>SNEAKER HOUSE</span>
+    </a>
+
+    <div class="nav-actions" id="navActions">
+      <a href="login.html" class="nav-btn">Login</a>
+      <a href="signup.html" class="nav-btn red">Sign Up</a>
+    </div>
+  </nav>
+
+  <main class="page">
+    <a href="index.html#products" class="back-link">← Back to Sneakers</a>
+
+    <div id="productDetails">
+      <div class="empty">Loading product details...</div>
+    </div>
+  </main>
+
+  <script>
+    const WHATSAPP_NUMBER = "8801742308020";
+
+    let currentUser = null;
+    let authToken = null;
+    let currentProduct = null;
+    let selectedSize = "";
+    let selectedImage = "";
+
+    const navActions = document.getElementById("navActions");
+    const productDetails = document.getElementById("productDetails");
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      await loadCurrentUser();
+      await loadProductDetails();
+    });
+
+    async function readJsonSafe(response) {
+      const text = await response.text();
+
+      if (!text) {
+        throw new Error(`Server returned empty response. Status: ${response.status}`);
+      }
+
+      try {
+        return JSON.parse(text);
+      } catch (error) {
+        console.error("Server response was not JSON:", text);
+        throw new Error("Server did not return valid JSON.");
+      }
+    }
+
+    async function loadCurrentUser() {
+      authToken = localStorage.getItem("sneakerHouseToken");
+      const savedUser = localStorage.getItem("sneakerHouseUser");
+
+      if (!authToken || !savedUser) {
+        currentUser = null;
+        renderNavbar();
+        return;
+      }
+
+      try {
+        const response = await fetch("/api/auth/me", {
+          method: "GET",
+          cache: "no-store",
+          headers: {
+            Authorization: `Bearer ${authToken}`
+          }
+        });
+
+        const result = await readJsonSafe(response);
+
+        if (!response.ok || !result.user) {
+          throw new Error("Invalid session");
+        }
+
+        currentUser = result.user;
+        localStorage.setItem("sneakerHouseUser", JSON.stringify(currentUser));
+        renderNavbar();
+
+      } catch (error) {
+        localStorage.removeItem("sneakerHouseToken");
+        localStorage.removeItem("sneakerHouseUser");
+        currentUser = null;
+        authToken = null;
+        renderNavbar();
+      }
+    }
+
+    function renderNavbar() {
+      if (!currentUser) {
+        navActions.innerHTML = `
+          <a href="login.html" class="nav-btn">Login</a>
+          <a href="signup.html" class="nav-btn red">Sign Up</a>
+        `;
+        return;
+      }
+
+      const adminButton = currentUser.role === "admin"
+        ? `<a href="admin.html" class="nav-btn red">Admin Dashboard</a>`
+        : "";
+
+      navActions.innerHTML = `
+        <span class="user-pill">Hi, ${escapeHtml(currentUser.name || "User")}</span>
+        ${adminButton}
+        <button class="nav-btn" onclick="logoutUser()">Logout</button>
+      `;
+    }
+
+    function getUkSizeNumber(sizeText) {
+  const match = String(sizeText || "").match(/[\d.]+/);
+  return match ? Number(match[0]) : 999;
+}
+
+function sortSizesAscending(sizes) {
+  return sizes.slice().sort((a, b) => {
+    return getUkSizeNumber(a.size) - getUkSizeNumber(b.size);
+  });
+}
+
+    function logoutUser() {
+      localStorage.removeItem("sneakerHouseToken");
+      localStorage.removeItem("sneakerHouseUser");
+      currentUser = null;
+      authToken = null;
+      renderNavbar();
+      alert("Logged out successfully.");
+    }
+
+    async function loadProductDetails() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const productId = params.get("id");
+
+        if (!productId) {
+          productDetails.innerHTML = `<div class="empty">Product not found.</div>`;
+          return;
+        }
+
+        const response = await fetch("/api/products", {
+          cache: "no-store"
+        });
+
+        const products = await readJsonSafe(response);
+
+        if (!response.ok) {
+          throw new Error(products.error || products.details || "Failed to load products");
+        }
+
+        currentProduct = products.find(item => Number(item.id) === Number(productId));
+
+        if (!currentProduct) {
+          productDetails.innerHTML = `<div class="empty">Product not found or unavailable.</div>`;
+          return;
+        }
+
+        renderProduct(currentProduct);
+
+      } catch (error) {
+        console.error(error);
+        productDetails.innerHTML = `
+          <div class="empty">
+            Failed to load product: ${escapeHtml(error.message)}
+          </div>
+        `;
+      }
+    }
+
+    function renderProduct(product) {
+      const images = getProductImages(product);
+      selectedImage = images[0] || "https://via.placeholder.com/700x700?text=Sneaker+House";
+
+      const sizes = Array.isArray(product.product_sizes)
+  ? sortSizesAscending(product.product_sizes)
+  : [];
+
+      const availableSizes = sortSizesAscending(
+  sizes.filter(size => Number(size.quantity) > 0)
+);
+
+      const thumbHtml = images.map((imageUrl, index) => `
+        <img 
+          src="${escapeHtml(imageUrl)}" 
+          class="thumb ${index === 0 ? "active" : ""}"
+          onclick="changeMainImage('${escapeAttribute(imageUrl)}', this)"
+          alt="Product image"
+        >
+      `).join("");
+
+      const sizeHtml = sizes.length > 0
+        ? sizes.map(size => {
+            const isAvailable = Number(size.quantity) > 0;
+
+            return `
+              <button 
+                class="size-btn ${isAvailable ? "" : "disabled"}"
+                ${isAvailable ? `onclick="selectSize('${escapeAttribute(size.size)}', this)"` : ""}
+              >
+                ${escapeHtml(size.size)}
+              </button>
+            `;
+          }).join("")
+        : `<button class="size-btn disabled">No size available</button>`;
+
+      productDetails.innerHTML = `
+        <div class="details-layout">
+          <section class="gallery">
+            <div class="thumb-list">
+              ${thumbHtml}
+            </div>
+
+            <div class="main-image-box">
+              <span class="image-badge">${images.length} Photos</span>
+              <img id="mainProductImage" src="${escapeHtml(selectedImage)}" alt="${escapeHtml(product.name)}">
+            </div>
+          </section>
+
+          <aside class="info-panel">
+            <div class="brand">${escapeHtml(product.brand)}</div>
+
+            <h1 class="product-title">${escapeHtml(product.name)}</h1>
+
+            <div class="price">৳ ${Number(product.price).toLocaleString("en-BD")}</div>
+
+            <p class="description">
+              ${escapeHtml(product.description || "Original sneaker from Sneaker House.")}
+            </p>
+
+            <div class="section-label">
+              <h3>Select UK Size</h3>
+              <span>${availableSizes.length} size options available</span>
+            </div>
+
+            <div class="size-grid">
+              ${sizeHtml}
+            </div>
+
+            <button class="order-btn" onclick="orderProduct()">
+              Order on WhatsApp
+            </button>
+
+            <button class="secondary-btn" onclick="window.location.href='index.html#products'">
+              Continue Shopping
+            </button>
+
+            <div class="meta-box">
+              <div class="meta-row">
+                <span>Brand</span>
+                <strong>${escapeHtml(product.brand)}</strong>
+              </div>
+
+              <div class="meta-row">
+                <span>Product ID</span>
+                <strong>#${product.id}</strong>
+              </div>
+
+              <div class="meta-row">
+                <span>Status</span>
+                <strong>${availableSizes.length > 0 ? "Available" : "Out of Stock"}</strong>
+              </div>
+
+              <div class="meta-row">
+                <span>Order Method</span>
+                <strong>WhatsApp</strong>
+              </div>
+            </div>
+          </aside>
+        </div>
+      `;
+    }
+
+    function getProductImages(product) {
+      if (Array.isArray(product.product_images) && product.product_images.length > 0) {
+        return product.product_images
+          .slice()
+          .sort((a, b) => {
+            if (a.is_main && !b.is_main) return -1;
+            if (!a.is_main && b.is_main) return 1;
+            return new Date(a.created_at || 0) - new Date(b.created_at || 0);
+          })
+          .map(img => img.image_url)
+          .filter(Boolean);
+      }
+
+      if (product.image_url) {
+        return [product.image_url];
+      }
+
+      return [];
+    }
+
+    function changeMainImage(imageUrl, thumbElement) {
+      selectedImage = imageUrl;
+
+      const mainImage = document.getElementById("mainProductImage");
+
+      if (mainImage) {
+        mainImage.src = imageUrl;
+      }
+
+      document.querySelectorAll(".thumb").forEach(thumb => {
+        thumb.classList.remove("active");
+      });
+
+      thumbElement.classList.add("active");
+    }
+
+    function selectSize(size, button) {
+      selectedSize = size;
+
+      document.querySelectorAll(".size-btn").forEach(btn => {
+        btn.classList.remove("active");
+      });
+
+      button.classList.add("active");
+    }
+
+    function orderProduct() {
+      if (!currentUser || !authToken) {
+        alert("Please login or create an account before ordering.");
+        window.location.href = "login.html";
+        return;
+      }
+
+      if (!currentProduct) {
+        alert("Product not found.");
+        return;
+      }
+
+      if (!selectedSize) {
+        alert("Please select your UK size first.");
+        return;
+      }
+
+      const message = `
+Hello Sneaker House,
+
+I want to order this sneaker.
+
+Product: ${currentProduct.name}
+Brand: ${currentProduct.brand}
+Size: ${selectedSize}
+Price: ৳ ${Number(currentProduct.price).toLocaleString("en-BD")}
+Image: ${selectedImage}
+
+Customer Details:
+Name: ${currentUser.name || ""}
+Email: ${currentUser.email || ""}
+Phone: ${currentUser.phone || ""}
+
+Please confirm availability and payment details.
+      `.trim();
+
+      const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(whatsappUrl, "_blank");
+    }
+
+    function escapeHtml(text) {
+      return String(text || "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function escapeAttribute(text) {
+      return String(text || "")
+        .replaceAll("\\", "\\\\")
+        .replaceAll("'", "\\'")
+        .replaceAll('"', "&quot;")
+        .replaceAll("\n", "");
+    }
+  </script>
+
+</body>
+</html>

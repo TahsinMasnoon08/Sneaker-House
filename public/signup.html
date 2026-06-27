@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up | Sneaker House</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link 
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&display=swap" 
+    rel="stylesheet"
+  >
+
+  <style>
+    :root {
+      --black: #050505;
+      --dark: #111111;
+      --red: #ff0033;
+      --white: #ffffff;
+      --gray: #bdbdbd;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .left {
+      padding: 50px 8%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background:
+        linear-gradient(rgba(5,5,5,0.5), rgba(5,5,5,0.95)),
+        url("https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1200&auto=format&fit=crop");
+      background-size: cover;
+      background-position: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo img {
+      width: 56px;
+      height: 56px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+
+    .logo span {
+      font-family: 'Anton', sans-serif;
+      font-size: 28px;
+      font-style: italic;
+      letter-spacing: 1px;
+    }
+
+    .hero-text p {
+      color: var(--red);
+      font-weight: 900;
+      letter-spacing: 3px;
+      margin-bottom: 18px;
+    }
+
+    .hero-text h1 {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(70px, 8vw, 130px);
+      line-height: 0.9;
+      font-style: italic;
+    }
+
+    .hero-text h1 span {
+      color: var(--red);
+    }
+
+    .right {
+      padding: 50px 9%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .right::before {
+      content: "JOIN THE HOUSE";
+      position: absolute;
+      top: 10%;
+      right: -10%;
+      font-family: 'Anton', sans-serif;
+      font-size: 120px;
+      color: rgba(255,255,255,0.025);
+      transform: rotate(-6deg);
+      white-space: nowrap;
+    }
+
+    .form-box {
+      width: 100%;
+      max-width: 460px;
+      background: var(--dark);
+      padding: 38px;
+      border-radius: 30px;
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 30px 90px rgba(255,0,51,0.10);
+      position: relative;
+      z-index: 2;
+    }
+
+    .form-box h2 {
+      font-family: 'Anton', sans-serif;
+      font-size: 52px;
+      font-style: italic;
+      margin-bottom: 10px;
+    }
+
+    .form-box h2 span {
+      color: var(--red);
+    }
+
+    .form-box .sub {
+      color: var(--gray);
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+
+    .input-group {
+      margin-bottom: 18px;
+    }
+
+    .input-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--gray);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 15px 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: #080808;
+      color: var(--white);
+      font-size: 15px;
+      outline: none;
+      transition: 0.2s ease;
+    }
+
+    .input-group input:focus {
+      border-color: var(--red);
+      box-shadow: 0 0 0 4px rgba(255,0,51,0.12);
+    }
+
+    .main-btn {
+      width: 100%;
+      border: none;
+      background: var(--red);
+      color: var(--white);
+      padding: 16px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 15px;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: 0.2s ease;
+    }
+
+    .main-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(255,0,51,0.36);
+    }
+
+    .switch {
+      text-align: center;
+      color: var(--gray);
+      margin-top: 22px;
+      font-size: 14px;
+    }
+
+    .switch a {
+      color: var(--red);
+      font-weight: 900;
+    }
+
+    .back-home {
+      display: inline-block;
+      margin-bottom: 22px;
+      color: var(--gray);
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .back-home:hover {
+      color: var(--red);
+    }
+
+    .status {
+      color: var(--gray);
+      margin-top: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .status.error {
+      color: var(--red);
+    }
+
+    @media (max-width: 900px) {
+      body {
+        grid-template-columns: 1fr;
+      }
+
+      .left {
+        min-height: 360px;
+      }
+
+      .right {
+        padding: 40px 5%;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="responsive.css">
+</head>
+
+<body>
+
+  <section class="left">
+    <a href="index.html" class="logo">
+      <img src="images/logo.jpg" alt="Sneaker House Logo">
+      <span>SNEAKER HOUSE</span>
+    </a>
+
+    <div class="hero-text">
+      <p>ORIGINAL SNEAKERS ONLY</p>
+      <h1>CREATE<br><span>ACCOUNT</span></h1>
+    </div>
+  </section>
+
+  <section class="right">
+    <div class="form-box">
+      <a href="index.html" class="back-home">← Back to Home</a>
+
+      <h2>SIGN <span>UP</span></h2>
+      <p class="sub">Create your Sneaker House account before placing an order.</p>
+
+      <form onsubmit="signupUser(event)">
+        <div class="input-group">
+          <label>Full Name</label>
+          <input type="text" id="name" placeholder="Enter your full name" required>
+        </div>
+
+        <div class="input-group">
+          <label>Email</label>
+          <input type="email" id="email" placeholder="Enter your email" required>
+        </div>
+
+        <div class="input-group">
+          <label>Phone Number</label>
+          <input type="text" id="phone" placeholder="01XXXXXXXXX" required>
+        </div>
+
+        <div class="input-group">
+          <label>Password</label>
+          <input type="password" id="password" placeholder="Create password" required minlength="6">
+        </div>
+
+        <button type="submit" class="main-btn">Create Account</button>
+      </form>
+
+      <p class="status" id="statusText"></p>
+
+      <p class="switch">
+        Already have an account?
+        <a href="login.html">Login</a>
+      </p>
+    </div>
+  </section>
+
+  <script>
+    async function readJsonSafe(response) {
+      const text = await response.text();
+
+      if (!text) {
+        throw new Error(`Server returned empty response. Status: ${response.status}`);
+      }
+
+      try {
+        return JSON.parse(text);
+      } catch (error) {
+        console.error("Server response was not JSON:", text);
+        throw new Error("Server did not return valid JSON.");
+      }
+    }
+
+    async function signupUser(event) {
+      event.preventDefault();
+
+      const statusText = document.getElementById("statusText");
+      statusText.className = "status";
+      statusText.textContent = "Creating account...";
+
+      try {
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim().toLowerCase();
+        const phone = document.getElementById("phone").value.trim();
+        const password = document.getElementById("password").value;
+
+        const response = await fetch("/api/auth/signup", {
+          method: "POST",
+          cache: "no-store",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            name,
+            email,
+            phone,
+            password
+          })
+        });
+
+        const result = await readJsonSafe(response);
+
+        if (!response.ok) {
+          throw new Error(result.error || result.details || "Signup failed");
+        }
+
+        localStorage.setItem("sneakerHouseToken", result.token);
+        localStorage.setItem("sneakerHouseUser", JSON.stringify(result.user));
+
+        statusText.textContent = "Account created successfully. Redirecting...";
+
+        window.location.href = "index.html";
+
+      } catch (error) {
+        console.error(error);
+        statusText.className = "status error";
+        statusText.textContent = error.message;
+      }
+    }
+  </script>
+
+</body>
+</html>
